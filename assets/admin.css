@@ -1,0 +1,678 @@
+/*
+ * Baseball SpoScor — 管理画面スタイル v4.3.2
+ * フォントサイズ：通常テキスト 1rem、タイトル 1.4rem、最小 0.75rem
+ */
+:root {
+    --bsc-primary:      #1D4ED8;
+    --bsc-primary-dark: #1E3A8A;
+    --bsc-accent:       #7C3AED;
+    --bsc-success:      #059669;
+    --bsc-danger:       #DC2626;
+    --bsc-warning:      #D97706;
+    --bsc-bg:           #F8FAFC;
+    --bsc-card:         #FFFFFF;
+    --bsc-border:       #E2E8F0;
+    --bsc-border-dark:  #CBD5E1;
+    --bsc-text:         #0F172A;
+    --bsc-text-muted:   #64748B;
+    --bsc-text-light:   #94A3B8;
+    --bsc-radius:       10px;
+    --bsc-radius-sm:    6px;
+    --bsc-shadow:       0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+    --bsc-shadow-md:    0 4px 6px -1px rgba(0,0,0,.08), 0 2px 4px -2px rgba(0,0,0,.04);
+    /* フォントサイズ変数 */
+    --bsc-fs-title:     1.4rem;   /* セクション見出し・h2 */
+    --bsc-fs-subtitle:  1.1rem;   /* h4・サブ見出し */
+    --bsc-fs-base:      1rem;     /* 通常テキスト（最低ライン） */
+    --bsc-fs-small:     0.875rem; /* 補助テキスト */
+    --bsc-fs-mini:      0.75rem;  /* 最小（注記・バッジ等） */
+}
+
+/* ─── メタボックス ─────────────────────────────── */
+.postbox {
+    border: 1px solid var(--bsc-border) !important;
+    border-radius: var(--bsc-radius) !important;
+    box-shadow: var(--bsc-shadow) !important;
+    margin-bottom: 16px !important;
+    overflow: hidden;
+    background: var(--bsc-card);
+}
+.postbox .postbox-header {
+    background: linear-gradient(135deg, #F1F5F9 0%, #E8EFF7 100%);
+    border-bottom: 1px solid var(--bsc-border);
+    min-height: 48px;
+}
+.postbox .hndle,
+.postbox .postbox-header h2 {
+    font-size: var(--bsc-fs-base) !important;
+    font-weight: 700 !important;
+    color: var(--bsc-text) !important;
+    letter-spacing: .04em;
+    padding: 12px 16px !important;
+    margin: 0 !important;
+    border: none !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.postbox .inside { padding: 20px 22px !important; margin: 0 !important; }
+
+/* セクション別左ボーダー */
+#sposcor-shortcode  .postbox-header { border-left: 3px solid var(--bsc-primary); }
+#sposcor-gameinfo   .postbox-header { border-left: 3px solid var(--bsc-success); }
+#sposcor-teams      .postbox-header { border-left: 3px solid #0EA5E9; }
+#sposcor-scoreboard .postbox-header { border-left: 3px solid var(--bsc-warning); }
+#sposcor-lineup     .postbox-header { border-left: 3px solid var(--bsc-success); }
+#sposcor-pitchers   .postbox-header { border-left: 3px solid var(--bsc-danger); }
+#sposcor-highlights .postbox-header { border-left: 3px solid var(--bsc-accent); }
+
+/* ─── グリッド ─────────────────────────────────── */
+.bsc-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media(max-width:1100px){ .bsc-grid-3 { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:782px)  { .bsc-grid-3 { grid-template-columns:1fr; } }
+
+/* ─── フィールド ───────────────────────────────── */
+.bsc-field { display:flex; flex-direction:column; gap:6px; }
+.bsc-field label {
+    font-size: var(--bsc-fs-small);
+    font-weight: 700;
+    color: var(--bsc-text-muted);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+.bsc-field input[type=text],
+.bsc-field input[type=date],
+.bsc-field input[type=time],
+.bsc-field input[type=number],
+.bsc-field select {
+    border: 1px solid var(--bsc-border-dark) !important;
+    border-radius: var(--bsc-radius-sm) !important;
+    padding: 8px 11px !important;
+    font-size: var(--bsc-fs-base) !important;
+    background: #FAFBFC;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color .15s, box-shadow .15s;
+}
+.bsc-field input:focus,
+.bsc-field select:focus {
+    border-color: var(--bsc-primary) !important;
+    box-shadow: 0 0 0 3px rgba(29,78,216,.12) !important;
+    outline: none;
+    background: #fff;
+}
+
+/* ─── チームブロック ───────────────────────────── */
+.bsc-team-block {
+    background: var(--bsc-bg);
+    border: 1px solid var(--bsc-border);
+    border-radius: var(--bsc-radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+.bsc-team-block h4 {
+    margin: 0 0 16px !important;
+    font-size: var(--bsc-fs-subtitle) !important;
+    font-weight: 700 !important;
+    color: var(--bsc-text) !important;
+    display: flex; align-items: center; gap: 8px;
+}
+.bsc-team-block h4::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 18px;
+    background: var(--bsc-primary);
+    border-radius: 2px; flex-shrink: 0;
+}
+
+/* ─── カラースウォッチ ─────────────────────────── */
+.bsc-color-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.bsc-color-swatch {
+    width: 24px; height: 24px; border-radius: 50%;
+    cursor: pointer; border: 2px solid transparent;
+    transition: transform .1s, border-color .1s; flex-shrink:0;
+}
+.bsc-color-swatch:hover { transform: scale(1.15); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1D4ED8; }
+.bsc-color-swatch.active { transform: scale(1.1); box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1D4ED8 !important; border-color: transparent !important; }
+.bsc-color-row input[type=color] {
+    width: 26px !important; height: 26px !important;
+    padding: 2px !important; border: 1px solid var(--bsc-border-dark) !important;
+    border-radius: 50% !important; cursor: pointer;
+}
+
+/* ─── スコアテーブル ───────────────────────────── */
+.bsc-score-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    font-size: var(--bsc-fs-base);
+    border: 1px solid var(--bsc-border);
+    border-radius: var(--bsc-radius-sm);
+    overflow: hidden; margin-bottom: 14px;
+}
+.bsc-score-table thead th {
+    background: linear-gradient(135deg,#F1F5F9 0%,#E8EFF7 100%);
+    padding: 10px 6px;
+    text-align: center;
+    font-size: var(--bsc-fs-small);
+    font-weight: 700;
+    color: var(--bsc-text-muted);
+    border-bottom: 1px solid var(--bsc-border);
+}
+.bsc-score-table thead th:first-child { text-align:left; padding-left:12px; width:80px; }
+.bsc-score-table tbody tr:nth-child(even) td { background:#F8FAFC; }
+.bsc-score-table tbody td {
+    padding: 5px 3px; text-align: center;
+    border-bottom: 1px solid var(--bsc-border);
+}
+.bsc-score-table tbody td:first-child {
+    text-align:left; padding-left:12px;
+    font-weight:700; color:var(--bsc-text);
+}
+.bsc-sep { border-left: 2px solid var(--bsc-border-dark) !important; }
+
+.bsc-inn-input {
+    width: 42px !important; padding: 5px 2px !important;
+    text-align: center !important;
+    border: 1px solid var(--bsc-border) !important;
+    border-radius: 4px !important;
+    font-size: var(--bsc-fs-base) !important;
+    background: #fff; -moz-appearance: textfield;
+}
+.bsc-inn-input::-webkit-inner-spin-button,
+.bsc-inn-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+.bsc-inn-input:focus {
+    border-color: var(--bsc-primary) !important;
+    box-shadow: 0 0 0 2px rgba(29,78,216,.1) !important; outline: none;
+}
+
+/* ─── ラインナップ・投手 ───────────────────────── */
+.bsc-lineup-block, .bsc-pitcher-block {
+    background: var(--bsc-bg);
+    border: 1px solid var(--bsc-border);
+    border-radius: var(--bsc-radius);
+    padding: 16px 18px; margin-bottom: 14px;
+}
+.bsc-lineup-block h4, .bsc-pitcher-block h4 {
+    margin: 0 0 12px !important;
+    font-size: var(--bsc-fs-subtitle) !important;
+    font-weight: 700 !important; color: var(--bsc-text) !important;
+    display: flex; align-items: center; gap: 10px;
+}
+.bsc-lineup-table { width:100%; border-collapse:collapse; font-size: var(--bsc-fs-base); }
+.bsc-lineup-table thead th {
+    background: #F1F5F9; padding: 7px 8px; text-align: left;
+    font-size: var(--bsc-fs-small); font-weight: 600;
+    color: var(--bsc-text-muted); border-bottom: 1px solid var(--bsc-border);
+}
+.bsc-lineup-table tbody tr:hover td { background: #F0F7FF; }
+.bsc-lineup-table tbody td {
+    padding: 6px 6px; border-bottom: 1px solid var(--bsc-border); vertical-align: middle;
+}
+.bsc-lineup-table select {
+    font-size: var(--bsc-fs-base); padding: 4px 6px !important;
+    border: 1px solid var(--bsc-border) !important;
+    border-radius: 4px !important; background: #fff; width: 100%;
+}
+.bsc-order-input {
+    width: 44px !important; padding: 4px 4px !important; text-align: center !important;
+    border: 1px solid var(--bsc-border) !important; border-radius: 4px !important;
+    font-size: var(--bsc-fs-base) !important;
+}
+.bsc-player-name {
+    width: 100% !important; padding: 5px 7px !important;
+    border: 1px solid var(--bsc-border) !important; border-radius: 4px !important;
+    font-size: var(--bsc-fs-base) !important;
+}
+.bsc-pitcher-sep td { background:#F1F5F9 !important; height:2px !important; padding:0 !important; }
+
+/* ─── ハイライト行 ─────────────────────────────── */
+.bsc-highlight-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid var(--bsc-border);
+}
+.bsc-highlight-row:last-child { border-bottom: none; }
+.bsc-inn-label {
+    width: 76px !important; font-size: var(--bsc-fs-base) !important;
+    padding: 5px 7px !important; border: 1px solid var(--bsc-border) !important;
+    border-radius: 4px !important; flex-shrink: 0;
+}
+.bsc-highlight-text {
+    flex: 1; font-size: var(--bsc-fs-base) !important; padding: 5px 7px !important;
+    border: 1px solid var(--bsc-border) !important; border-radius: 4px !important;
+}
+
+/* ─── 削除ボタン ───────────────────────────────── */
+.bsc-remove-btn {
+    background: none !important; border: 1px solid #FECACA !important;
+    color: var(--bsc-danger) !important; border-radius: 4px !important;
+    padding: 4px 9px !important; font-size: var(--bsc-fs-small) !important;
+    cursor: pointer; line-height: 1.4; transition: background .1s; flex-shrink: 0;
+}
+.bsc-remove-btn:hover { background: #FEE2E2 !important; }
+
+/* ─── ショートコードUI ─────────────────────────── */
+.bsc-shortcode-wrap { display: flex; flex-direction: column; gap: 12px; }
+.bsc-shortcode-item {
+    background: linear-gradient(135deg,#EFF6FF 0%,#EDE9FE 100%);
+    border: 1px solid #BFDBFE;
+    border-radius: var(--bsc-radius); padding: 14px 16px;
+}
+.bsc-shortcode-item .bsc-sc-label {
+    font-size: var(--bsc-fs-small); font-weight: 700; color: var(--bsc-primary);
+    text-transform: uppercase; letter-spacing: .06em;
+    margin-bottom: 7px; display: flex; align-items: center; gap: 6px;
+}
+.bsc-shortcode-item code {
+    display: block; background: rgba(255,255,255,.85);
+    border: 1px solid #BFDBFE; border-radius: var(--bsc-radius-sm);
+    padding: 10px 13px; font-size: var(--bsc-fs-base);
+    font-family: 'SF Mono','Fira Code',monospace;
+    color: #1E3A8A; cursor: pointer; user-select: all;
+    word-break: break-all; transition: background .15s;
+}
+.bsc-shortcode-item code:hover { background: rgba(255,255,255,1); }
+.bsc-shortcode-item .bsc-sc-note {
+    font-size: var(--bsc-fs-small); color: var(--bsc-text-muted);
+    margin-top: 6px; line-height: 1.5;
+}
+
+/* ─── Proアップグレードバナー ──────────────────── */
+.sposcor-upgrade-banner {
+    background: linear-gradient(135deg,#1E1B4B 0%,#312E81 55%,#4C1D95 100%);
+    border-radius: var(--bsc-radius); padding: 20px 24px; margin-top: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; color: #fff; box-shadow: var(--bsc-shadow-md);
+}
+.sposcor-upgrade-banner h3 {
+    margin: 0 0 5px !important; font-size: var(--bsc-fs-title) !important;
+    font-weight: 700 !important; color: #fff !important;
+}
+.sposcor-upgrade-banner p {
+    margin: 0; font-size: var(--bsc-fs-base); color: rgba(255,255,255,.8);
+}
+.sposcor-upgrade-banner .bsc-chips { display:flex; flex-wrap:wrap; gap:7px; margin:10px 0; }
+.sposcor-upgrade-banner .bsc-chip {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    color: #fff; font-size: var(--bsc-fs-mini); font-weight: 600;
+    padding: 3px 11px; border-radius: 20px;
+}
+.sposcor-upgrade-banner a.bsc-up-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg,#7C3AED 0%,#5B21B6 100%);
+    color: #fff !important; border: none; border-radius: var(--bsc-radius-sm);
+    padding: 10px 20px; font-size: var(--bsc-fs-base); font-weight: 700;
+    text-decoration: none; transition: opacity .15s; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(124,58,237,.4);
+}
+.sposcor-upgrade-banner a.bsc-up-btn:hover { opacity: .9; }
+
+/* ─── ノートテキスト ───────────────────────────── */
+.bsc-note, p.bsc-note {
+    font-size: var(--bsc-fs-small); color: var(--bsc-text-light);
+    margin: 0 0 10px; display: flex; align-items: center; gap: 5px;
+}
+.bsc-note::before { content: 'ℹ'; font-size: var(--bsc-fs-base); color: var(--bsc-primary); flex-shrink: 0; }
+
+/* ─── ロゴUI ───────────────────────────────────── */
+.bsc-logo-mode-tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+.bsc-logo-tab {
+    background: #F1F5F9; border: 1px solid var(--bsc-border-dark);
+    border-radius: var(--bsc-radius-sm); padding: 6px 15px;
+    font-size: var(--bsc-fs-small); font-weight: 600; cursor: pointer; color: var(--bsc-text-muted);
+}
+.bsc-logo-tab.active { background: var(--bsc-primary); color: #fff; border-color: var(--bsc-primary); }
+.bsc-emoji-grid { display: flex; flex-wrap: wrap; gap: 4px; max-width: 320px; }
+.bsc-emoji-btn {
+    font-size: 1.375rem; cursor: pointer; width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: var(--bsc-radius-sm); border: 2px solid transparent;
+    transition: border-color .1s, background .1s;
+}
+.bsc-emoji-btn:hover, .bsc-emoji-btn.active { border-color: var(--bsc-primary); background: #EFF6FF; }
+
+/* ─── 設定ページ ───────────────────────────────── */
+.bsc-settings-card {
+    background: var(--bsc-card); border: 1px solid var(--bsc-border);
+    border-radius: var(--bsc-radius); padding: 22px 26px; margin-bottom: 20px;
+    box-shadow: var(--bsc-shadow);
+}
+.bsc-settings-heading {
+    margin: 0 0 16px !important; font-size: var(--bsc-fs-title) !important;
+    font-weight: 700 !important; color: var(--bsc-text) !important;
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--bsc-border);
+}
+#sposcor-section-list li {
+    background: #F8FAFC !important; border: 1px solid var(--bsc-border) !important;
+    border-radius: var(--bsc-radius-sm) !important; margin-bottom: 6px;
+    font-size: var(--bsc-fs-base); transition: box-shadow .1s;
+    padding: 8px 14px;
+}
+#sposcor-section-list li:hover { box-shadow: var(--bsc-shadow-md); border-color: var(--bsc-primary) !important; }
+
+/* form-table のフォントサイズを1remに揃える */
+.wrap .form-table th,
+.wrap .form-table td { font-size: var(--bsc-fs-base) !important; }
+.wrap .form-table input[type=text],
+.wrap .form-table input[type=number],
+.wrap .form-table select,
+.wrap .form-table textarea { font-size: var(--bsc-fs-base) !important; }
+.wrap .description { font-size: var(--bsc-fs-small) !important; }
+.wrap h1 { font-size: var(--bsc-fs-title) !important; }
+.wrap h2 { font-size: 1.2rem !important; font-weight: 700 !important; }
+
+/* ─── ライセンスページ・CSVページ ─────────────── */
+.wrap table.widefat { font-size: var(--bsc-fs-base); }
+.wrap table th { font-size: var(--bsc-fs-base) !important; }
+.wrap table td { font-size: var(--bsc-fs-base) !important; }
+
+/* ─── WPボタンの上書き ─────────────────────────── */
+#post-body button.button,
+#post-body .button { font-size: var(--bsc-fs-base) !important; height: auto !important; line-height: 1.5 !important; }
+#post-body button.button-small,
+#post-body .button-small { font-size: var(--bsc-fs-small) !important; padding: 4px 10px !important; }
+
+/* ─── レスポンシブ ─────────────────────────────── */
+@media(max-width:782px){
+    .bsc-grid-3 { grid-template-columns:1fr; }
+    .bsc-inn-input { width:34px !important; }
+}
+
+/* トーナメント作り直し折りたたみ：マーカー非表示 */
+#spt-generate-bracket-row details > summary { list-style: none; }
+#spt-generate-bracket-row details > summary::-webkit-details-marker { display: none; }
+
+/* ──────────────────────────────────────────────────────────────
+ * SPOSCOR メタボックス タブ化 UI（v5.14.0〜）
+ * PC：タブ表示／タブレット中間：横スクロール／SP：アコーディオン
+ * ────────────────────────────────────────────────────────────── */
+
+/* メタボックス内タブのラッパー */
+.sposcor-metabox-tabs { margin: 0; }
+
+/* タブヘッダー（PC） */
+.sposcor-tabs {
+    display: flex;
+    gap: 2px;
+    margin: -14px -18px 14px;
+    padding: 8px 12px 0;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+    flex-wrap: wrap;
+}
+.sposcor-tab {
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #64748B;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    transition: color .15s, border-color .15s;
+    line-height: 1.4;
+}
+.sposcor-tab:hover { color: #1E293B; }
+.sposcor-tab:focus { outline: 2px solid #2271b1; outline-offset: -2px; }
+.sposcor-tab.active {
+    color: #2271b1;
+    border-bottom-color: #2271b1;
+    font-weight: 500;
+    background: #fff;
+}
+
+/* タブパネル */
+.sposcor-tab-panel { display: none; }
+.sposcor-tab-panel.active { display: block; }
+
+/* アコーディオンヘッダー（SP時のみ表示） */
+.sposcor-acc-head { display: none; }
+
+/* スコアボードタブ内のサブセクション */
+.sposcor-section {
+    padding: 12px 14px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+.sposcor-section:last-child { margin-bottom: 0; }
+.sposcor-section-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 10px;
+    padding: 0;
+    color: #1E293B;
+    line-height: 1.4;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* タブレット中間：タブを横スクロール */
+@media (min-width: 641px) and (max-width: 900px) {
+    .sposcor-tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: thin;
+    }
+    .sposcor-tabs::-webkit-scrollbar { height: 4px; }
+    .sposcor-tabs::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 2px; }
+}
+
+/* スマホ：アコーディオン化（640px以下） */
+@media (max-width: 640px) {
+    .sposcor-tabs { display: none; }
+    .sposcor-acc-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        cursor: pointer;
+        font-size: 13px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 6px;
+        margin: 0 0 8px;
+        color: #1E293B;
+        line-height: 1.4;
+        user-select: none;
+    }
+    .sposcor-acc-head:hover { background: #F1F5F9; }
+    .sposcor-acc-head.active {
+        background: #DBEAFE;
+        color: #1E40AF;
+        font-weight: 500;
+        border-color: #93C5FD;
+        border-radius: 6px 6px 0 0;
+        margin-bottom: 0;
+    }
+    .sposcor-acc-arrow {
+        font-size: 11px;
+        color: #94A3B8;
+        transition: transform .2s;
+    }
+    .sposcor-acc-head.active .sposcor-acc-arrow {
+        transform: rotate(180deg);
+        color: #1E40AF;
+    }
+    .sposcor-acc-head.active + .sposcor-tab-panel,
+    .sposcor-tab-panel.active {
+        border: 1px solid #93C5FD;
+        border-top: none;
+        border-radius: 0 0 6px 6px;
+        padding: 14px;
+        margin-bottom: 8px;
+        background: #fff;
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────
+ * v5.14.3：select の高さを input と揃える
+ * ブラウザのネイティブUIで select が input より背が高くなる問題対策
+ * ────────────────────────────────────────────────────────────── */
+.bsc-field input[type=text],
+.bsc-field input[type=date],
+.bsc-field input[type=time],
+.bsc-field input[type=number],
+.bsc-field select {
+    height: 42px !important;
+    box-sizing: border-box !important;
+    line-height: 1.4 !important;
+}
+
+/* ─── v5.16.10: モバイル時はカード型レイアウトに変換 ────────────────
+ * スマホで管理画面を片手操作できるよう、テーブル→カードに変換。
+ * 横スクロールなしで全フィールドが縦並びに見え、タップしやすい。
+ * @media (max-width: 782px) は WordPress 標準のモバイル境界に合わせる。 */
+
+@media (max-width: 782px) {
+
+    /* === スタメン・投手のテーブル → カード変換 === */
+    .bsc-lineup-table,
+    .bsc-lineup-table thead,
+    .bsc-lineup-table tbody,
+    .bsc-lineup-table tr,
+    .bsc-lineup-table td {
+        display: block;
+        width: 100%;
+    }
+    /* テーブルヘッダーは非表示にして、各セルに data-label でラベル表示 */
+    .bsc-lineup-table thead {
+        display: none;
+    }
+    .bsc-lineup-table tbody tr {
+        position: relative;
+        background: #fff;
+        border: 1px solid var(--bsc-border);
+        border-radius: var(--bsc-radius);
+        padding: 12px 12px 8px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .bsc-lineup-table tbody tr:hover td {
+        background: transparent;
+    }
+    .bsc-lineup-table tbody td {
+        padding: 5px 0 !important;
+        border-bottom: none !important;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 38px;
+    }
+    /* 各セル左側にラベル（data-label属性で指定）を表示 */
+    .bsc-lineup-table tbody td::before {
+        content: attr(data-label);
+        flex: 0 0 64px;
+        font-size: var(--bsc-fs-small);
+        font-weight: 600;
+        color: var(--bsc-text-muted);
+    }
+    /* data-label がない td（削除ボタン等）にはラベル非表示 */
+    .bsc-lineup-table tbody td:not([data-label])::before {
+        content: none;
+    }
+    /* 削除ボタンは右上に絶対配置 */
+    .bsc-lineup-table tbody td.bsc-row-remove {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 0 !important;
+        min-height: 0;
+        width: auto;
+    }
+    .bsc-lineup-table tbody td.bsc-row-remove::before {
+        content: none;
+    }
+    /* セル内の入力欄を flex で広げる */
+    .bsc-lineup-table tbody td input[type="text"],
+    .bsc-lineup-table tbody td input[type="number"],
+    .bsc-lineup-table tbody td select {
+        flex: 1;
+        min-width: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 38px !important;
+    }
+    /* 番号や順序などの固定幅入力欄もモバイルでは広げる */
+    .bsc-order-input,
+    .bsc-number-input,
+    .bsc-inn-input {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* === ハイライト行 → カード変換 === */
+    .bsc-highlight-row {
+        flex-wrap: wrap;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid var(--bsc-border);
+        border-radius: var(--bsc-radius);
+        margin-bottom: 8px;
+        position: relative;
+    }
+    .bsc-highlight-row:last-child {
+        border-bottom: 1px solid var(--bsc-border);
+    }
+    /* イニングラベル＋タイプを1行目に配置 */
+    .bsc-highlight-row .bsc-inn-label {
+        flex: 1 1 calc(50% - 4px);
+        width: auto !important;
+        min-width: 0;
+    }
+    .bsc-highlight-row select {
+        flex: 1 1 calc(50% - 36px);
+        min-width: 0;
+        height: 38px;
+    }
+    /* 説明テキストは全幅で2行目に配置 */
+    .bsc-highlight-row .bsc-highlight-text {
+        flex: 1 1 100%;
+        order: 99;
+    }
+    /* v5.16.12: 削除ボタンは説明文の下（右端）に配置 */
+    .bsc-highlight-row .bsc-remove-btn {
+        order: 100;
+        margin-left: auto;
+        margin-top: 4px;
+    }
+
+    /* === スタメン・投手のブロック余白を調整 === */
+    .bsc-lineup-block,
+    .bsc-pitcher-block {
+        padding: 12px 10px;
+    }
+    .bsc-lineup-block h4,
+    .bsc-pitcher-block h4 {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+/* ─── v5.16.11: スコアボードはカード化せず、横スクロール対応 ───────────
+ * スコアボードは9〜12イニング+R/H/Eで列数が多いため、
+ * カード化すると縦が長すぎる。テーブル維持＋横スクロール許可で対応。 */
+@media (max-width: 782px) {
+    /* スコアボードのテーブル本体に最小幅を確保し、親の overflow-x:auto を発動させる */
+    .bsc-score-table {
+        min-width: 600px;
+    }
+    /* モバイル時もスコア入力欄は読みやすいサイズを維持 */
+    .bsc-score-table .bsc-inn-input {
+        width: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        text-align: center;
+        height: 36px !important;
+    }
+    /* チーム名セルの最小幅 */
+    .bsc-score-table tbody td:first-child,
+    .bsc-score-table thead th:first-child {
+        min-width: 64px;
+    }
+    /* スクロール可能であることの視覚的ヒント */
+    .bsc-score-table {
+        position: relative;
+    }
+}
